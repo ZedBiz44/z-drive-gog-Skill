@@ -70,3 +70,9 @@ Date: 2026-09-05 | Prepared by: Manus | Status: Release Candidate, pilot pending
 | GitHub issue or change record | https://github.com/ZedBiz44/z-drive-gog-Skill/issues/1 |
 | Notion operational summary | https://app.notion.com/p/3d2a3e33d5818171a530f5aa9c573b86 |
 | Final approver and date | Pending Jack approval for pilot deployment and later wider rollout. |
+
+## Agent account binding
+
+The optional setup helper expects a private file at WORKSPACE/.drive-account-pin outside the skill package. It holds the agent label, a space and the SHA-256 hex digest of the approved GOG email encoded in UTF-8 without a newline. Owner must match the service user. Use mode 0600. A changed account requires explicit review. The pin checks account selection and does not grant Drive access.
+
+Run python3 scripts/drive_setup.py --check as the service user to test the binding and live Drive metadata. The assignment supplies the approved folder ID and client code. Runtime mappings live in /dev/shm under a private per-user directory. They expire on restart and rebuild from the approved assignment. Agents need separate service users or isolated shared memory. Existing private registries still take precedence. Run python3 tests/test_drive_setup.py for offline scope tests.
